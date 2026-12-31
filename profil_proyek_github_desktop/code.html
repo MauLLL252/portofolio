@@ -1,0 +1,807 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maulana Riski — Mahasiswa SI &amp; Fokus Backend (Golang)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#007D9C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00637C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#18181B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F4F9',
+        'light-on-secondary-container': '#005A70',
+        'light-tertiary': '#15803D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FAFAFA',
+        'light-on-background': '#18181B',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F4F4F5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAFAFA',
+        'light-surface-container': '#F4F4F5',
+        'light-surface-container-high': '#E4E4E7',
+        'light-surface-container-highest': '#D4D4D8',
+        'light-on-surface': '#18181B',
+        'light-surface-variant': '#F4F4F5',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAFAFA',
+        'dark-primary': '#00ADD8',
+        'dark-on-primary': '#003644',
+        'dark-primary-container': '#007D9C',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#E4E4E7',
+        'dark-on-secondary': '#18181B',
+        'dark-secondary-container': '#003644',
+        'dark-on-secondary-container': '#7DD8F0',
+        'dark-tertiary': '#4ADE80',
+        'dark-on-tertiary': '#052E16',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#09090B',
+        'dark-on-background': '#FAFAFA',
+        'dark-surface': '#09090B',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#27272A',
+        'dark-surface-container-high': '#3F3F46',
+        'dark-surface-container-highest': '#52525B',
+        'dark-on-surface': '#FAFAFA',
+        'dark-surface-variant': '#27272A',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-inverse-surface': '#FAFAFA',
+        'dark-inverse-on-surface': '#18181B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .hero-grid-bg {
+      position: relative;
+      background-color: #FFFFFF;
+    }
+    .hero-grid-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(24, 24, 27, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 24, 27, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+      -webkit-mask-image: radial-gradient(ellipse 95% 85% at 25% 18%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 38%, rgba(0, 0, 0, 0.2) 68%, rgba(0, 0, 0, 0) 100%);
+      mask-image: radial-gradient(ellipse 95% 85% at 25% 18%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 38%, rgba(0, 0, 0, 0.2) 68%, rgba(0, 0, 0, 0) 100%);
+    }
+    .hero-grid-bg > * {
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- 1. NAVBAR -->
+    <header class="w-full border-b border-light-outline-variant bg-light-surface">
+      <div class="max-w-5xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="#profil" class="inline-flex items-center gap-gutter-xs text-light-on-surface">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Maulana</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Riski</span>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="flex flex-wrap items-center gap-gutter-md md:gap-gutter-lg">
+          <a href="#tentang" data-i18n="nav_about" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">Tentang</a>
+          <a href="#proyek" data-i18n="nav_projects" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">Proyek</a>
+          <a href="#keahlian" data-i18n="nav_expertise" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">Keahlian</a>
+          <a href="#pendidikan" data-i18n="nav_education" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">Pendidikan</a>
+          <a href="#kontak" data-i18n="nav_contact" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">Kontak</a>
+
+          <!-- Country Flag Language Switcher -->
+          <div role="group" aria-label="Pilih bahasa" class="inline-flex items-center p-gutter-xs rounded bg-light-surface-container border border-light-outline-variant gap-gutter-xs">
+            <button type="button" data-lang-btn="id" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <svg class="w-4 h-3 rounded-sm shrink-0" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="8" fill="#CE1126"></rect>
+                <rect y="8" width="24" height="8" fill="#FFFFFF"></rect>
+              </svg>
+              <span data-design-text-token="label-sm">ID</span>
+            </button>
+            <button type="button" data-lang-btn="en" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant border border-transparent hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <svg class="w-4 h-3 rounded-sm shrink-0" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="16" fill="#012169"></rect>
+                <path d="M0 0L24 16M24 0L0 16" stroke="#FFFFFF" stroke-width="2.5"></path>
+                <path d="M12 0V16M0 8H24" stroke="#FFFFFF" stroke-width="4"></path>
+                <path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.2"></path>
+              </svg>
+              <span data-design-text-token="label-sm">EN</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="profil" class="w-full hero-grid-bg border-b border-light-outline-variant">
+      <div class="max-w-5xl mx-auto px-page-margin py-section grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Left Intro -->
+        <div class="md:col-span-7 flex flex-col gap-gutter-md">
+          <div class="self-start inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface border border-light-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-light-tertiary" aria-hidden="true"></span>
+            <span data-i18n="status_badge" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Mahasiswa SI Semester 5 • Terbuka untuk Magang</span>
+          </div>
+
+          <h1 class="font-display text-display-lg text-light-on-surface text-balance">
+            <span data-i18n="hero_title_1" data-design-text-token="display-lg">Belajar dan membangun </span>
+            <span data-i18n="hero_title_2" data-design-text-token="display-lg" class="text-light-primary">fondasi backend dengan Golang.</span>
+          </h1>
+
+          <p data-i18n="hero_intro" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            Saya Maulana Riski, mahasiswa Sistem Informasi di UBSI Kaliabang yang fokus memperdalam fundamental backend menggunakan Go (Golang). Memiliki pengalaman dasar membangun proyek web &amp; mobile dengan Laravel, Flutter, MySQL, dan Supabase.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <a href="#kontak" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+              <span data-i18n="cta_contact" data-design-text-token="label-lg">Hubungi Saya</span>
+            </a>
+
+            <a href="https://github.com/MauLLL252" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+              <span data-i18n="cta_github" data-design-text-token="label-lg">Lihat GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Portrait Placeholder Frame -->
+        <div class="md:col-span-5">
+          <div class="p-gutter-sm rounded-md bg-light-surface border border-light-outline-variant shadow-sm flex flex-col gap-gutter-sm">
+            <div class="w-full h-72 rounded bg-light-surface-container border border-dashed border-light-outline-variant flex flex-col items-center justify-center gap-gutter-sm text-light-on-surface-variant">
+              <span class="w-14 h-14 rounded-full bg-light-surface border border-light-outline-variant inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[28px] text-light-on-surface-variant" aria-hidden="true">person</span>
+              </span>
+              <span data-i18n="photo_placeholder" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ruang Foto Potret (Siap Diganti)</span>
+            </div>
+            <div class="px-gutter-xs py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Maulana Riski</span>
+                <span data-i18n="role_label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mahasiswa SI • Fokus Backend (Golang)</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <a href="https://github.com/MauLLL252" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface-container-low inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-primary hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"></path>
+                  </svg>
+                </a>
+                <a href="https://linkedin.com/in/maulana-riskii/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface-container-low inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-primary hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path>
+                  </svg>
+                </a>
+                <a href="mailto:maulanariski252@gmail.com" aria-label="Email" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface-container-low inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-primary hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mail</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-page-margin py-section flex flex-col gap-section">
+
+      <!-- 3. BAGIAN TENTANG -->
+      <section id="tentang" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-i18n="about_eyebrow" data-design-text-token="label-sm" class="font-mono text-label-sm uppercase tracking-wider text-light-primary">TENTANG</span>
+          <h2 data-i18n="about_title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Belajar dari dasar, bangun lewat praktik</h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md max-w-prose">
+          <p data-i18n="about_p1" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Saya adalah mahasiswa S1 Sistem Informasi Semester 5 (IPK 3,90/4,00) di Universitas Bina Sarana Informatika (UBSI) Kaliabang. Saat ini fokus utama saya adalah memahami fundamental backend dengan Golang melalui latihan kode ringkas dan praktik mandiri.
+          </p>
+          <p data-i18n="about_p2" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Sebelumnya, saya terlibat membangun beberapa proyek aplikasi kampus dan perkuliahan menggunakan Laravel, Flutter, MySQL, dan Supabase, sekaligus mencoba deployment dasar di lingkungan Linux Ubuntu Server.
+          </p>
+          <p data-i18n="about_p3" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Saya mencari kesempatan magang di bidang IT Development untuk belajar langsung dari alur kerja tim engineering nyata, memperbaiki kualitas kode, dan berkontribusi secara bertahap.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. BAGIAN PROYEK -->
+      <section id="proyek" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-i18n="projects_eyebrow" data-design-text-token="label-sm" class="font-mono text-label-sm uppercase tracking-wider text-light-primary">PROYEK</span>
+            <h2 data-i18n="projects_title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Proyek pilihan &amp; eksplorasi</h2>
+            <p data-i18n="projects_subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Kumpulan proyek kampus, perkuliahan, dan latihan mandiri yang terdokumentasi.
+            </p>
+          </div>
+          <a href="https://github.com/MauLLL252" target="_blank" rel="noopener noreferrer" class="self-start md:self-auto inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span data-design-text-token="mono-sm">github.com/MauLLL252</span>
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">arrow_outward</span>
+          </a>
+        </div>
+
+        <!-- Filter Pills -->
+        <div role="group" aria-label="Filter proyek berdasarkan teknologi" class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" data-filter="all" aria-pressed="true" class="inline-flex items-center px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-i18n="filter_all" data-design-text-token="label-md">Semua</span>
+          </button>
+          <button type="button" data-filter="go" aria-pressed="false" class="inline-flex items-center px-gutter-md py-gutter-xs rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:border-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Go</span>
+          </button>
+          <button type="button" data-filter="laravel" aria-pressed="false" class="inline-flex items-center px-gutter-md py-gutter-xs rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:border-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Laravel</span>
+          </button>
+          <button type="button" data-filter="flutter" aria-pressed="false" class="inline-flex items-center px-gutter-md py-gutter-xs rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:border-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Flutter</span>
+          </button>
+          <button type="button" data-filter="supabase" aria-pressed="false" class="inline-flex items-center px-gutter-md py-gutter-xs rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:border-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Supabase</span>
+          </button>
+        </div>
+
+        <!-- 2x2 Grid Kartu Proyek -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Kartu 1 -->
+          <article data-repo-card data-tags="flutter supabase" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">MauLLL252/findit_bsi_kla</span>
+                  <span data-i18n="repo1_period" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant shrink-0">Nov – Des 2026</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">FindIt - BSI Kaliabang</h3>
+              </header>
+              <p data-i18n="repo1_desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Aplikasi mobile dan web barang hilang/temuan kampus dengan fitur pelaporan, verifikasi klaim, pelacakan loker, dan notifikasi. Menggunakan backend Supabase (PostgreSQL).
+              </p>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">Flutter • Supabase</span>
+              <a href="https://github.com/MauLLL252/findit_bsi_kla" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline shrink-0">
+                <span data-i18n="repo_link" data-design-text-token="label-md">Lihat Detail</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Kartu 2 -->
+          <article data-repo-card data-tags="laravel" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">MauLLL252/Project_Titik_Kopi</span>
+                  <span data-i18n="repo2_period" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant shrink-0">Nov – Des 2026</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Project Titik Kopi</h3>
+              </header>
+              <p data-i18n="repo2_desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Aplikasi web berbasis Laravel, PHP, dan MySQL yang di-deploy ke Ubuntu Server VM menggunakan Apache2 dengan konfigurasi keamanan dasar (SSH port 2222, UFW, OpenSSL).
+              </p>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">Laravel • MySQL • Linux</span>
+              <a href="https://github.com/MauLLL252/Project_Titik_Kopi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline shrink-0">
+                <span data-i18n="repo_link" data-design-text-token="label-md">Lihat Detail</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Kartu 3 -->
+          <article data-repo-card data-tags="go" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">MauLLL252/go-http-mini</span>
+                  <span data-i18n="repo3_period" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant shrink-0">Des 2026</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">go-http-mini</h3>
+              </header>
+              <p data-i18n="repo3_desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Eksplorasi mandiri backend menggunakan Go Standard Library (net/http, encoding/json) untuk menangani request GET dan POST berformat JSON dengan penyimpanan slice sederhana.
+              </p>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">Go • Standard Library</span>
+              <a href="https://github.com/MauLLL252/go-http-mini" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline shrink-0">
+                <span data-i18n="repo_link" data-design-text-token="label-md">Lihat Detail</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Kartu 4 -->
+          <article data-repo-card data-tags="flutter" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">MauLLL252/klinik_app</span>
+                  <span data-i18n="repo4_period" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant shrink-0">Sep – Okt 2026</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">klinik_app</h3>
+              </header>
+              <p data-i18n="repo4_desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Aplikasi latihan manajemen klinik berbasis Flutter dengan alur CRUD lengkap untuk modul Poli, Pegawai, dan Pasien yang terhubung ke mock REST API.
+              </p>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">Flutter • REST API</span>
+              <a href="https://github.com/MauLLL252/klinik_app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline shrink-0">
+                <span data-i18n="repo_link" data-design-text-token="label-md">Lihat Detail</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. BAGIAN KEAHLIAN -->
+      <section id="keahlian" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-i18n="exp_eyebrow" data-design-text-token="label-sm" class="font-mono text-label-sm uppercase tracking-wider text-light-primary">KEAHLIAN</span>
+          <h2 data-i18n="exp_title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Fokus belajar &amp; teknologi yang digunakan</h2>
+          <p data-i18n="exp_subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Dikelompokkan secara jujur sesuai tingkat pemahaman saat ini.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <div class="h-full p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-sm">
+            <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">code</span>
+            </span>
+            <h3 data-i18n="exp1_title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bahasa &amp; Fokus Utama</h3>
+            <p data-i18n="exp1_desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Sedang mendalami fundamental Go / Golang (Standard Library), serta memiliki pemahaman dasar PHP dan Dart.
+            </p>
+          </div>
+
+          <div class="h-full p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-sm">
+            <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">database</span>
+            </span>
+            <h3 data-i18n="exp2_title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Framework, BaaS &amp; Database</h3>
+            <p data-i18n="exp2_desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Pengalaman dasar menggunakan Laravel, Flutter, dan Supabase (PostgreSQL), serta pengolahan data dengan MySQL.
+            </p>
+          </div>
+
+          <div class="h-full p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-sm">
+            <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">terminal</span>
+            </span>
+            <h3 data-i18n="exp3_title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Server &amp; Alur Kerja</h3>
+            <p data-i18n="exp3_desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Konfigurasi dasar Linux Ubuntu Server, version control Git/GitHub, Laragon, JetBrains DataGrip, VS Code, dan deployment Vercel.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2 Kolom Tag Pill -->
+        <div class="p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
+          <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+            <span data-i18n="stack_col1" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Bahasa (Dasar)</span>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-primary bg-light-secondary-container font-mono text-mono-sm text-light-on-secondary-container">Go / Golang (Fokus)</span>
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">PHP</span>
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">Dart</span>
+            </div>
+          </div>
+          <div class="md:col-span-8 flex flex-col gap-gutter-xs">
+            <span data-i18n="stack_col2" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Framework, Database &amp; Alat</span>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">Laravel</span>
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">Flutter</span>
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">Supabase</span>
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">MySQL</span>
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">PostgreSQL (Dasar)</span>
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">Linux / Ubuntu Server (Dasar)</span>
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">Git</span>
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">GitHub</span>
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">VS Code</span>
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">JetBrains DataGrip</span>
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">Laragon</span>
+              <span data-design-text-token="mono-sm" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">Vercel</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. BAGIAN PENDIDIKAN, ORGANISASI & SERTIFIKASI -->
+      <section id="pendidikan" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-i18n="edu_eyebrow" data-design-text-token="label-sm" class="font-mono text-label-sm uppercase tracking-wider text-light-primary">LATAR BELAKANG</span>
+          <h2 data-i18n="edu_title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Pendidikan &amp; organisasi</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Kolom Kiri: Pendidikan -->
+          <div class="h-full p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center mb-gutter-xs">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Universitas Bina Sarana Informatika (UBSI) Kaliabang</h3>
+              <p data-i18n="edu_major" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">S1 Sistem Informasi • 2024 – Sekarang (Semester 5)</p>
+            </div>
+            <div>
+              <span data-i18n="edu_gpa" data-design-text-token="mono-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container font-mono text-mono-sm text-light-on-secondary-container">IPK 3,90 / 4,00</span>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Organisasi -->
+          <div class="h-full p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center mb-gutter-xs">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            </span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">HIMSI DPC Kaliabang</h3>
+            <p data-i18n="org_role" data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Sekretaris • 2025 – 2026</p>
+            <p data-i18n="org_desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty pt-gutter-xs">
+              Mengelola pengarsipan digital dokumen organisasi (SK, notulensi, surat-menyurat) dan koordinasi komunikasi lintas 4 divisi.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. BAGIAN CARA KERJA -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-i18n="work_eyebrow" data-design-text-token="label-sm" class="font-mono text-label-sm uppercase tracking-wider text-light-primary">CARA BELAJAR &amp; BEKERJA</span>
+          <h2 data-i18n="work_title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Prinsip di setiap proyek</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+          <div class="h-full p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-sm">
+            <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            </span>
+            <h3 data-i18n="work1_title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Fokus pada fundamental</h3>
+            <p data-i18n="work1_desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Lebih memilih memahami alur logika, struktur data, dan dasar bahasa lewat latihan langsung daripada sekadar menyalin kode jadi.
+            </p>
+          </div>
+
+          <div class="h-full p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-sm">
+            <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rate_review</span>
+            </span>
+            <h3 data-i18n="work2_title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Rapi &amp; terbuka terhadap masukan</h3>
+            <p data-i18n="work2_desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Menyusun kode dan dokumentasi proyek secara sederhana agar mudah dibaca ulang, diuji, dan dikembangkan lebih baik saat menerima review.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. BAGIAN KONTAK -->
+      <section id="kontak" class="p-gutter-xl rounded-md bg-light-surface border border-light-outline-variant grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Kolom Kiri: Heading, Deskripsi, CTA Email -->
+        <div class="md:col-span-6 flex flex-col items-start gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-i18n="contact_eyebrow" data-design-text-token="label-sm" class="font-mono text-label-sm uppercase tracking-wider text-light-primary">KONTAK</span>
+            <h2 data-i18n="contact_title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Mari terhubung untuk peluang magang.</h2>
+          </div>
+          <p data-i18n="contact_desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Terbuka untuk kesempatan magang IT Development / Backend atau diskusi proyek. Hubungi saya lewat email atau tautan di bawah.
+          </p>
+
+          <a href="mailto:maulanariski252@gmail.com" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+            <span data-design-text-token="label-lg" class="min-w-0">maulanariski252@gmail.com</span>
+          </a>
+        </div>
+
+        <!-- Kolom Kanan: Daftar Tautan dengan Efek Hover Biru -->
+        <div class="md:col-span-6 rounded-md bg-light-surface border border-light-outline-variant divide-y divide-light-outline-variant overflow-hidden">
+          <a href="https://linkedin.com/in/maulana-riskii/" target="_blank" rel="noopener noreferrer" class="group px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change">
+            <span class="inline-flex items-center gap-gutter-sm">
+              <svg class="w-5 h-5 shrink-0 text-light-on-surface-variant group-hover:text-light-primary transition-colors duration-state-change ease-state-change" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path>
+              </svg>
+              <span data-design-text-token="title-md" class="font-title text-title-md group-hover:text-light-primary transition-colors duration-state-change ease-state-change">LinkedIn</span>
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant group-hover:text-light-primary transition-colors duration-state-change ease-state-change" aria-hidden="true">arrow_outward</span>
+          </a>
+          <a href="https://github.com/MauLLL252" target="_blank" rel="noopener noreferrer" class="group px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change">
+            <span class="inline-flex items-center gap-gutter-sm">
+              <svg class="w-5 h-5 shrink-0 text-light-on-surface-variant group-hover:text-light-primary transition-colors duration-state-change ease-state-change" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"></path>
+              </svg>
+              <span data-design-text-token="title-md" class="font-title text-title-md group-hover:text-light-primary transition-colors duration-state-change ease-state-change">GitHub</span>
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant group-hover:text-light-primary transition-colors duration-state-change ease-state-change" aria-hidden="true">arrow_outward</span>
+          </a>
+          <a href="mailto:maulanariski252@gmail.com" class="group px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change">
+            <span class="inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant group-hover:text-light-primary transition-colors duration-state-change ease-state-change" aria-hidden="true">mail</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md group-hover:text-light-primary transition-colors duration-state-change ease-state-change">Email</span>
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant group-hover:text-light-primary transition-colors duration-state-change ease-state-change" aria-hidden="true">arrow_outward</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- 9. FOOTER -->
+    <footer class="w-full border-t border-light-outline-variant bg-light-surface">
+      <div class="max-w-5xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Maulana Riski</span>
+          <span data-i18n="footer_copy" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mahasiswa S1 Sistem Informasi UBSI • Fokus Backend (Golang)</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <a href="#tentang" data-i18n="nav_about" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">Tentang</a>
+          <a href="#proyek" data-i18n="nav_projects" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">Proyek</a>
+          <a href="#keahlian" data-i18n="nav_expertise" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">Keahlian</a>
+          <a href="#kontak" data-i18n="nav_contact" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">Kontak</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const translations = {
+        id: {
+          nav_about: "Tentang",
+          nav_projects: "Proyek",
+          nav_expertise: "Keahlian",
+          nav_education: "Pendidikan",
+          nav_contact: "Kontak",
+          status_badge: "Mahasiswa SI Semester 5 • Terbuka untuk Magang",
+          hero_title_1: "Belajar dan membangun ",
+          hero_title_2: "fondasi backend dengan Golang.",
+          hero_intro: "Saya Maulana Riski, mahasiswa Sistem Informasi di UBSI Kaliabang yang fokus memperdalam fundamental backend menggunakan Go (Golang). Memiliki pengalaman dasar membangun proyek web & mobile dengan Laravel, Flutter, MySQL, dan Supabase.",
+          cta_contact: "Hubungi Saya",
+          cta_github: "Lihat GitHub",
+          photo_placeholder: "Ruang Foto Potret (Siap Diganti)",
+          role_label: "Mahasiswa SI • Fokus Backend (Golang)",
+          about_eyebrow: "TENTANG",
+          about_title: "Belajar dari dasar, bangun lewat praktik",
+          about_p1: "Saya adalah mahasiswa S1 Sistem Informasi Semester 5 (IPK 3,90/4,00) di Universitas Bina Sarana Informatika (UBSI) Kaliabang. Saat ini fokus utama saya adalah memahami fundamental backend dengan Golang melalui latihan kode ringkas dan praktik mandiri.",
+          about_p2: "Sebelumnya, saya terlibat membangun beberapa proyek aplikasi kampus dan perkuliahan menggunakan Laravel, Flutter, MySQL, dan Supabase, sekaligus mencoba deployment dasar di lingkungan Linux Ubuntu Server.",
+          about_p3: "Saya mencari kesempatan magang di bidang IT Development untuk belajar langsung dari alur kerja tim engineering nyata, memperbaiki kualitas kode, dan berkontribusi secara bertahap.",
+          projects_eyebrow: "PROYEK",
+          projects_title: "Proyek pilihan & eksplorasi",
+          projects_subtitle: "Kumpulan proyek kampus, perkuliahan, dan latihan mandiri yang terdokumentasi.",
+          filter_all: "Semua",
+          repo1_period: "Nov – Des 2026",
+          repo1_desc: "Aplikasi mobile dan web barang hilang/temuan kampus dengan fitur pelaporan, verifikasi klaim, pelacakan loker, dan notifikasi. Menggunakan backend Supabase (PostgreSQL).",
+          repo2_period: "Nov – Des 2026",
+          repo2_desc: "Aplikasi web berbasis Laravel, PHP, dan MySQL yang di-deploy ke Ubuntu Server VM menggunakan Apache2 dengan konfigurasi keamanan dasar (SSH port 2222, UFW, OpenSSL).",
+          repo3_period: "Des 2026",
+          repo3_desc: "Eksplorasi mandiri backend menggunakan Go Standard Library (net/http, encoding/json) untuk menangani request GET dan POST berformat JSON dengan penyimpanan slice sederhana.",
+          repo4_period: "Sep – Okt 2026",
+          repo4_desc: "Aplikasi latihan manajemen klinik berbasis Flutter dengan alur CRUD lengkap untuk modul Poli, Pegawai, dan Pasien yang terhubung ke mock REST API.",
+          repo_link: "Lihat Detail",
+          exp_eyebrow: "KEAHLIAN",
+          exp_title: "Fokus belajar & teknologi yang digunakan",
+          exp_subtitle: "Dikelompokkan secara jujur sesuai tingkat pemahaman saat ini.",
+          exp1_title: "Bahasa & Fokus Utama",
+          exp1_desc: "Sedang mendalami fundamental Go / Golang (Standard Library), serta memiliki pemahaman dasar PHP dan Dart.",
+          exp2_title: "Framework, BaaS & Database",
+          exp2_desc: "Pengalaman dasar menggunakan Laravel, Flutter, dan Supabase (PostgreSQL), serta pengolahan data dengan MySQL.",
+          exp3_title: "Server & Alur Kerja",
+          exp3_desc: "Konfigurasi dasar Linux Ubuntu Server, version control Git/GitHub, Laragon, JetBrains DataGrip, VS Code, dan deployment Vercel.",
+          stack_col1: "Bahasa (Dasar)",
+          stack_col2: "Framework, Database & Alat",
+          edu_eyebrow: "LATAR BELAKANG",
+          edu_title: "Pendidikan & organisasi",
+          edu_major: "S1 Sistem Informasi • 2024 – Sekarang (Semester 5)",
+          edu_gpa: "IPK 3,90 / 4,00",
+          org_role: "Sekretaris • 2025 – 2026",
+          org_desc: "Mengelola pengarsipan digital dokumen organisasi (SK, notulensi, surat-menyurat) dan koordinasi komunikasi lintas 4 divisi.",
+          work_eyebrow: "CARA BELAJAR & BEKERJA",
+          work_title: "Prinsip di setiap proyek",
+          work1_title: "Fokus pada fundamental",
+          work1_desc: "Lebih memilih memahami alur logika, struktur data, dan dasar bahasa lewat latihan langsung daripada sekadar menyalin kode jadi.",
+          work2_title: "Rapi & terbuka terhadap masukan",
+          work2_desc: "Menyusun kode dan dokumentasi proyek secara sederhana agar mudah dibaca ulang, diuji, dan dikembangkan lebih baik saat menerima review.",
+          contact_eyebrow: "KONTAK",
+          contact_title: "Mari terhubung untuk peluang magang.",
+          contact_desc: "Terbuka untuk kesempatan magang IT Development / Backend atau diskusi proyek. Hubungi saya lewat email atau tautan di bawah.",
+          footer_copy: "Mahasiswa S1 Sistem Informasi UBSI • Fokus Backend (Golang)"
+        },
+        en: {
+          nav_about: "About",
+          nav_projects: "Projects",
+          nav_expertise: "Skills",
+          nav_education: "Education",
+          nav_contact: "Contact",
+          status_badge: "5th-Semester IS Student • Open for Internship",
+          hero_title_1: "Learning and building ",
+          hero_title_2: "backend foundations with Golang.",
+          hero_intro: "I'm Maulana Riski, an Information Systems student at UBSI Kaliabang focusing on backend fundamentals with Go (Golang). I have foundational experience building web & mobile projects using Laravel, Flutter, MySQL, and Supabase.",
+          cta_contact: "Contact Me",
+          cta_github: "View GitHub",
+          photo_placeholder: "Portrait Photo Placeholder",
+          role_label: "IS Student • Backend Focus (Golang)",
+          about_eyebrow: "ABOUT",
+          about_title: "Learning from the basics, building through practice",
+          about_p1: "I am a 5th-semester undergraduate Information Systems student (GPA 3.90/4.00) at Universitas Bina Sarana Informatika (UBSI) Kaliabang. My primary focus is mastering backend fundamentals with Golang through concise coding exercises and independent practice.",
+          about_p2: "Previously, I worked on several campus and coursework applications using Laravel, Flutter, MySQL, and Supabase, while also practicing basic deployment on Linux Ubuntu Server.",
+          about_p3: "I am looking for an IT Development internship opportunity to learn directly from real engineering workflows, improve my code quality, and contribute steadily.",
+          projects_eyebrow: "PROJECTS",
+          projects_title: "Selected projects & exploration",
+          projects_subtitle: "A documented collection of campus projects, coursework, and self-study builds.",
+          filter_all: "All",
+          repo1_period: "Nov – Dec 2026",
+          repo1_desc: "Campus lost-and-found mobile and web app featuring item reporting, claim verification, locker tracking, and notifications backed by Supabase (PostgreSQL).",
+          repo2_period: "Nov – Dec 2026",
+          repo2_desc: "Web application built with Laravel, PHP, and MySQL deployed to an Ubuntu Server VM using Apache2 with basic security setup (SSH port 2222, UFW, OpenSSL).",
+          repo3_period: "Dec 2026",
+          repo3_desc: "Self-directed backend exploration using the Go Standard Library (net/http, encoding/json) to handle JSON GET and POST requests with simple slice storage.",
+          repo4_period: "Sep – Oct 2026",
+          repo4_desc: "Flutter-based clinic management practice app featuring complete CRUD flows for Polyclinic, Staff, and Patient modules connected to a mock REST API.",
+          repo_link: "View Details",
+          exp_eyebrow: "SKILLS",
+          exp_title: "Learning focus & tools used",
+          exp_subtitle: "Grouped honestly according to my current level of understanding.",
+          exp1_title: "Languages & Core Focus",
+          exp1_desc: "Currently deepening Go / Golang fundamentals (Standard Library), with foundational knowledge of PHP and Dart.",
+          exp2_title: "Frameworks, BaaS & Databases",
+          exp2_desc: "Foundational experience with Laravel, Flutter, and Supabase (PostgreSQL), plus data handling with MySQL.",
+          exp3_title: "Server & Workflow",
+          exp3_desc: "Basic Linux Ubuntu Server configuration, Git/GitHub version control, Laragon, JetBrains DataGrip, VS Code, and Vercel deployment.",
+          stack_col1: "Languages (Basic)",
+          stack_col2: "Frameworks, Databases & Tools",
+          edu_eyebrow: "BACKGROUND",
+          edu_title: "Education & organization",
+          edu_major: "B.Sc. Information Systems • 2024 – Present (Semester 5)",
+          edu_gpa: "GPA 3.90 / 4.00",
+          org_role: "Secretary • 2025 – 2026",
+          org_desc: "Managed digital archiving of organizational documents (decrees, meeting minutes, correspondence) and cross-division coordination across 4 divisions.",
+          work_eyebrow: "HOW I LEARN & WORK",
+          work_title: "Principles in every project",
+          work1_title: "Focus on fundamentals",
+          work1_desc: "Preferring to understand logic flow, data structures, and language basics through hands-on practice rather than copying ready-made code.",
+          work2_title: "Tidy & open to feedback",
+          work2_desc: "Structuring project code and documentation simply so it is easy to re-read, test, and improve when receiving code reviews.",
+          contact_eyebrow: "CONTACT",
+          contact_title: "Let's connect for internship opportunities.",
+          contact_desc: "Open to IT Development / Backend internship opportunities or project discussions. Reach out via email or the links below.",
+          footer_copy: "UBSI Information Systems Student • Backend Focus (Golang)"
+        }
+      };
+
+      const langButtons = document.querySelectorAll('[data-lang-btn]');
+      langButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.getAttribute('data-lang-btn');
+          document.documentElement.lang = lang;
+          const dict = translations[lang] || translations.id;
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.getAttribute('data-i18n');
+            if (dict[key]) el.textContent = dict[key];
+          });
+          langButtons.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-light-surface', active);
+            b.classList.toggle('text-light-on-surface', active);
+            b.classList.toggle('border-light-outline-variant', active);
+            b.classList.toggle('bg-transparent', !active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+            b.classList.toggle('border-transparent', !active);
+          });
+        });
+      });
+
+      const filterButtons = document.querySelectorAll('[data-filter]');
+      const repoCards = document.querySelectorAll('[data-repo-card]');
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tag = btn.getAttribute('data-filter');
+          filterButtons.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('bg-light-surface', !active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-light-outline-variant', !active);
+          });
+          repoCards.forEach((card) => {
+            const tags = (card.getAttribute('data-tags') || '').split(' ');
+            const show = tag === 'all' || tags.includes(tag);
+            card.hidden = !show;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
