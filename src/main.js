@@ -44,7 +44,7 @@ const translations = {
     repo_link: 'Lihat Detail',
     exp_eyebrow: 'KEAHLIAN',
     exp_title: 'Fokus belajar & teknologi yang digunakan',
-    exp_subtitle: 'Dikelompokkan secara jujur sesuai tingkat pemahaman saat ini.',
+    exp_subtitle: 'Teknologi yang sedang saya pelajari dan gunakan dalam berbagai proyek.',
     exp1_title: 'Bahasa & Fokus Utama',
     exp1_desc:
       'Sedang mendalami fundamental Go / Golang (Standard Library), serta memiliki pemahaman dasar PHP dan Dart.',
@@ -120,7 +120,7 @@ const translations = {
     repo_link: 'View Details',
     exp_eyebrow: 'SKILLS',
     exp_title: 'Learning focus & tools used',
-    exp_subtitle: 'Grouped honestly according to my current level of understanding.',
+    exp_subtitle: 'Technologies I am currently learning and using across various projects.',
     exp1_title: 'Languages & Core Focus',
     exp1_desc:
       'Currently deepening Go / Golang fundamentals (Standard Library), with foundational knowledge of PHP and Dart.',
